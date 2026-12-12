@@ -1,0 +1,11 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Security problem
+    url: https://github.com/clickambassador/.github/blob/main/SECURITY.md
+    about: Report it privately to security@clickambassador.com, never in a public issue.
+  - name: Account, campaign, payout or billing question
+    url: https://clickambassador.com/developers
+    about: Write to support@clickambassador.com. We cannot discuss accounts in public issues.
+  - name: API documentation
+    url: https://clickambassador.com/developers/api
+    about: The reference for every operation.

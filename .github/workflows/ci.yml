@@ -1,0 +1,29 @@
+name: CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+  schedule:
+    - cron: "29 6 * * 1"
+permissions:
+  contents: read
+jobs:
+  links:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Every repository the profile links to exists and is public
+        run: |
+          status=0
+          grep -ohE 'github\.com/clickambassador/[A-Za-z0-9._-]+' profile/README.md ./*.md | sed 's|.*/||; s|\.$||' | sort -u > repos.txt
+          while read -r repo; do
+            code=$(curl -s -o /dev/null -w '%{http_code}' "https://github.com/clickambassador/$repo")
+            echo "$code $repo"
+            [ "$code" = "200" ] || status=1
+          done < repos.txt
+          exit $status
+      - name: The public API links answer
+        run: |
+          for url in https://clickambassador.com/api/v1/openapi.json https://clickambassador.com/api/v1/operations https://clickambassador.com/llms.txt https://clickambassador.com/developers; do
+            curl -sS -o /dev/null --fail -L "$url" && echo "ok $url"
+          done

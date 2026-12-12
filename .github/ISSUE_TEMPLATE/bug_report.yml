@@ -1,0 +1,32 @@
+name: Bug report
+description: Something does not work as documented
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: Remove API tokens and personal data before you submit. Security problems go to security@clickambassador.com.
+  - type: input
+    id: version
+    attributes:
+      label: Package and version
+      placeholder: "@clickambassador/sdk 0.1.0, Node 22"
+    validations:
+      required: true
+  - type: input
+    id: operation
+    attributes:
+      label: Operation
+      description: The operation id, if the problem is with one call
+      placeholder: campaigns.create
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: What you ran, what you expected and what you got. Include the error's code and message.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Smallest code that shows it
+      render: shell
