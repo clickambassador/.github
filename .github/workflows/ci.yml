@@ -17,7 +17,7 @@ jobs:
           status=0
           grep -ohE 'github\.com/clickambassador/[A-Za-z0-9._-]+' profile/README.md ./*.md | sed 's|.*/||; s|\.$||' | sort -u > repos.txt
           while read -r repo; do
-            code=$(curl -s -o /dev/null -w '%{http_code}' "https://github.com/clickambassador/$repo")
+            code=$(curl -sL -o /dev/null -w '%{http_code}' "https://github.com/clickambassador/$repo")
             echo "$code $repo"
             [ "$code" = "200" ] || status=1
           done < repos.txt
