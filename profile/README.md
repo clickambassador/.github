@@ -77,10 +77,16 @@ Each repository's README has the current install line and a 60-second quickstart
 
 ## Quickstarts and skills
 
-- **Quickstarts**: small runnable projects per language and use case, in the
-  [`quickstart-*` repositories](https://github.com/orgs/clickambassador/repositories?q=quickstart).
-- **Agent skills**: ready-made instructions that teach an AI agent the business and creator workflows, in
-  [`clickambassador-skills`](https://github.com/orgs/clickambassador/repositories?q=skills).
+- **Quickstarts** (clone, set one variable, run):
+  - [`quickstart-node`](https://github.com/clickambassador/quickstart-node): TypeScript on Node
+  - [`quickstart-python`](https://github.com/clickambassador/quickstart-python): Python, with tool calling
+  - [`quickstart-nextjs`](https://github.com/clickambassador/quickstart-nextjs): Next.js app for a business
+  - [`quickstart-cli`](https://github.com/clickambassador/quickstart-cli): CLI and campaign-as-code in CI
+  - [`quickstart-mcp`](https://github.com/clickambassador/quickstart-mcp): MCP configs for Claude Code, Claude Desktop, Cursor, VS Code
+  - [`quickstart-creator-agent`](https://github.com/clickambassador/quickstart-creator-agent): autonomous creator agent
+  - [`quickstart-business-agent`](https://github.com/clickambassador/quickstart-business-agent): autonomous business agent
+- **Agent skills**: instructions that teach an AI agent the business and creator workflows, plus a Claude Code plugin, in
+  [`clickambassador-skills`](https://github.com/clickambassador/clickambassador-skills).
 
 ## Good to know
 
